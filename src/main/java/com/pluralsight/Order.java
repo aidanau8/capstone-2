@@ -7,7 +7,15 @@ public class Order {
 
    public void addItem( OrderItem item) {
       this.items.add(item);
+   }
+   public double getTotal() {
+      double total = 0;
 
+      for (OrderItem item : items) {
+         total += item.getPrice();
+      }
+
+      return total;
    }
 
 }
