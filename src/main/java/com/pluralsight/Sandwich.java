@@ -1,30 +1,57 @@
 package com.pluralsight;
+
 import java.util.ArrayList;
 
 public class Sandwich implements OrderItem {
     private Size size;
     private BreadType bread;
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
+    private ArrayList<Meat> meats = new ArrayList<>();
+    private ArrayList<Cheese> cheeses = new ArrayList<>();
     private boolean toasted;
-    private double price;
 
-    public Sandwich(double price, Size size, BreadType bread) {
-        this.price = price;
+    public Sandwich(Size size, BreadType bread) {
         this.size = size;
         this.bread = bread;
     }
-
 
     public void addRegularTopping(RegularTopping topping) {
         this.regularToppings.add(topping);
     }
 
-    public double getPrice() {
-        return this.price;
+    public void addMeat(Meat meat) {
+        this.meats.add(meat);
     }
 
+    public void addCheese(Cheese cheese) {
+        this.cheeses.add(cheese);
+    }
+
+    @Override
+    public double getPrice() {
+        double total = 0;
+
+        if (size == Size.SMALL) {
+            total = 5.50;
+        } else if (size == Size.MEDIUM) {
+            total = 7.00;
+        } else if (size == Size.LARGE) {
+            total = 8.50;
+        }
+
+        for (Meat meat : meats) {
+            total += meat.getPrice(size);
+        }
+
+        for (Cheese cheese : cheeses) {
+            total += cheese.getPrice(size);
+        }
+
+        return total;
+    }
+
+    @Override
     public String getDescription() {
         return "Sandwich: " + size + " on " + bread;
     }
-
 }
