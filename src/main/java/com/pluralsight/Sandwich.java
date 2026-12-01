@@ -16,7 +16,9 @@ public class Sandwich implements OrderItem {
     }
 
     public void addRegularTopping(RegularTopping topping) {
-        this.regularToppings.add(topping);
+        if (!this.regularToppings.contains(topping)) {
+            this.regularToppings.add(topping);
+        }
     }
 
     public void addMeat(Meat meat) {
