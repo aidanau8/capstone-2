@@ -54,6 +54,15 @@ public class Sandwich implements OrderItem {
 
     @Override
     public String getDescription() {
-        return "Sandwich: " + size + " on " + bread;
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("Sandwich: ").append(size);
+        sb.append(" on ").append(bread);
+
+        for (RegularTopping topping : regularToppings) {
+            sb.append("\nTopping: ").append(topping);
+        }
+
+        return sb.toString();
     }
 }

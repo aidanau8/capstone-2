@@ -22,5 +22,6 @@ public class Main {
 
 
         System.out.printf("Order total: $%.2f%n", order.getTotal());
+        System.out.println(sandwich.getDescription());
     }
 }
