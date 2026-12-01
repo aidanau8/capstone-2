@@ -4,7 +4,7 @@ import java.util.ArrayList;
 public class Sandwich implements OrderItem {
     private Size size;
     private BreadType bread;
-    private ArrayList<Topping> toppings = new ArrayList<>();
+    private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
     private boolean toasted;
     private double price;
 
@@ -14,8 +14,9 @@ public class Sandwich implements OrderItem {
         this.bread = bread;
     }
 
-    public void addTopping(Topping topping) {
-        this.toppings.add(topping);
+
+    public void addRegularTopping(RegularTopping topping) {
+        this.regularToppings.add(topping);
     }
 
     public double getPrice() {
