@@ -1,5 +1,5 @@
 package com.pluralsight;
 
-public enum SandwichSize {
+public enum Size {
     SMALL, MEDIUM, LARGE
 }
