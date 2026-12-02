@@ -8,6 +8,15 @@ public class Cheese {
         this.type = type;
         this.extra = extra;
     }
+
+    public CheeseType getType() {
+        return type;
+    }
+
+    public boolean isExtra() {
+        return extra;
+    }
+
     public double getPrice(Size size) {
         double total = 0;
 

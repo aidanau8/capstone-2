@@ -63,6 +63,22 @@ public class Sandwich implements OrderItem {
             sb.append("\nTopping: ").append(topping);
         }
 
+        for (Meat meat : meats) {
+            sb.append("\nMeat: ");
+            if (meat.isExtra()) {
+                sb.append("Extra ");
+            }
+            sb.append(meat.getType());
+        }
+
+        for (Cheese cheese : cheeses) {
+            sb.append("\nCheese: ");
+            if (cheese.isExtra()) {
+                sb.append("Extra ");
+            }
+            sb.append(cheese.getType());
+        }
+
         return sb.toString();
     }
 }
