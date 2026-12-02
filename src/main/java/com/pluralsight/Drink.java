@@ -2,9 +2,9 @@ package com.pluralsight;
 
 public class Drink implements OrderItem {
     private Size size;
-    private String flavor;
+    private DrinkFlavor flavor;
 
-    public Drink(Size size, String flavor) {
+    public Drink(Size size, DrinkFlavor flavor) {
         this.size = size;
         this.flavor = flavor;
     }
