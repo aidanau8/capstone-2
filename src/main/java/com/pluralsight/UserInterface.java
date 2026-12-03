@@ -6,59 +6,85 @@ public class UserInterface {
 
     public void display() {
         Scanner scanner = new Scanner(System.in);
-        boolean running = true;
+        boolean done = false;
+
+        String menuPrompt = """
+                
+                --- Home Menu ---
+                1) New Order
+                0) Exit
+                Enter your choice:
+                """;
 
         System.out.println("Welcome to the Deli!");
 
-        while (running) {
-            System.out.println("\n--- Home Menu ---");
-            System.out.println("1) New Order");
-            System.out.println("0) Exit");
-            System.out.print("Enter your choice: ");
+        do {
+            System.out.print(menuPrompt);
+            String choice = scanner.nextLine().trim();
 
-            String choice = scanner.nextLine();
-
-            if (choice.equals("1")) {
-                startNewOrder(scanner);
-            } else if (choice.equals("0")) {
-                running = false;
-                System.out.println("Goodbye!");
-            } else {
-                System.out.println("Invalid choice. Try again.");
+            switch (choice) {
+                case "1" -> startNewOrder(scanner);
+                case "0" -> {
+                    done = true;
+                    System.out.println("Goodbye!");
+                }
+                default -> System.out.println("Invalid choice. Try again.");
             }
-        }
+        } while (!done);
     }
 
     private void startNewOrder(Scanner scanner) {
-        boolean orderActive = true;
+        Order currentOrder = new Order();
+        boolean done = false;
 
-        while (orderActive) {
-            System.out.println("\n--- Order Menu ---");
-            System.out.println("1) Add Sandwich");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Chips");
-            System.out.println("4) Checkout");
-            System.out.println("0) Cancel Order");
-            System.out.print("Enter your choice: ");
+        String menuPrompt = """
+                
+                --- Order Menu ---
+                1) Add Sandwich
+                2) Add Drink
+                3) Add Chips
+                4) Checkout
+                0) Cancel Order
+                Enter your choice:
+                """;
 
-            String choice = scanner.nextLine();
+        do {
+            System.out.printf("%nCurrent total: $%.2f%n",
+                    currentOrder.getTotal());
+            System.out.print(menuPrompt);
+
+            String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1":
-                case "2":
-                case "3":
-                case "4":
-                    System.out.println("This option is not ready yet.");
-                    break;
+                case "2" -> addDrink(scanner, currentOrder);
 
-                case "0":
-                    orderActive = false;
+                case "1", "3", "4" ->
+                        System.out.println("This option is not ready yet.");
+
+                case "0" -> {
+                    done = true;
                     System.out.println("Returning to Home Menu.");
-                    break;
+                }
 
-                default:
-                    System.out.println("Invalid choice. Try again.");
+                default -> System.out.println("Invalid choice. Try again.");
             }
-        }
+        } while (!done);
     }
+
+    private void addDrink(Scanner scanner, Order currentOrder) {
+        String drinkMenu = """
+            ----- Choose Your Drink -----
+            1) Coke
+            2) Sprite
+            3) Fanta
+            4) Lemonade
+            5) Water
+            6) Pellegrino
+            0) Back
+            Enter your choice:
+            """;
+        System.out.print(drinkMenu);
+        String drinkChoice = scanner.nextLine().trim();
+    }
+
 }
