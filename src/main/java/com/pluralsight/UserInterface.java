@@ -57,8 +57,9 @@ public class UserInterface {
 
             switch (choice) {
                 case "2" -> addDrink(scanner, currentOrder);
+                case "3" -> addChips(scanner, currentOrder);
 
-                case "1", "3", "4" ->
+                case "1", "4" ->
                         System.out.println("This option is not ready yet.");
 
                 case "0" -> {
@@ -136,6 +137,42 @@ public class UserInterface {
 
         System.out.printf("Added: %s for $%.2f%n",
                 drink.getDescription(), drink.getPrice());
+    }
+    private void addChips(Scanner scanner, Order currentOrder) {
+        String chipsMenu = """
+            
+            --- Choose Your Chips ---
+            All chips: $1.50
+            
+            1) Original
+            2) BBQ
+            3) Sour Cream & Onion
+            0) Back
+            Enter your choice:
+            """;
+
+        System.out.print(chipsMenu);
+        String choice = scanner.nextLine().trim();
+        String type;
+
+        switch (choice) {
+            case "1" -> type = "Original";
+            case "2" -> type = "BBQ";
+            case "3" -> type = "Sour Cream & Onion";
+            case "0" -> {
+                return;
+            }
+            default -> {
+                System.out.println("Invalid choice. Chips were not added.");
+                return;
+            }
+        }
+
+        Chip chip = new Chip(type);
+        currentOrder.addItem(chip);
+
+        System.out.printf("Added: %s for $%.2f%n",
+                chip.getDescription(), chip.getPrice());
     }
 
 }
