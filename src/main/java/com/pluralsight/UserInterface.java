@@ -85,6 +85,57 @@ public class UserInterface {
             """;
         System.out.print(drinkMenu);
         String drinkChoice = scanner.nextLine().trim();
+
+        DrinkFlavor flavor;
+
+        switch (drinkChoice) {
+            case "1" -> flavor = DrinkFlavor.COKE;
+            case "2" -> flavor = DrinkFlavor.SPRITE;
+            case "3" -> flavor = DrinkFlavor.FANTA;
+            case "4" -> flavor = DrinkFlavor.LEMONADE;
+            case "5" -> flavor = DrinkFlavor.WATER;
+            case "6" -> flavor = DrinkFlavor.PELLEGRINO;
+            case "0" -> {
+                return;
+            }
+            default -> {
+                System.out.println("Invalid drink choice.");
+                return;
+            }
+        }
+
+        String sizeMenu = """
+        
+        --- Choose Your Size ---
+        1) Small  — $2.00
+        2) Medium — $2.50
+        3) Large  — $3.00
+        0) Back to Order Menu
+        Enter your choice:
+        """;
+
+        System.out.print(sizeMenu);
+        String sizeChoice = scanner.nextLine().trim();
+        Size size;
+
+        switch (sizeChoice) {
+            case "1" -> size = Size.SMALL;
+            case "2" -> size = Size.MEDIUM;
+            case "3" -> size = Size.LARGE;
+            case "0" -> {
+                return;
+            }
+            default -> {
+                System.out.println("Invalid size choice.");
+                return;
+            }
+        }
+
+        Drink drink = new Drink(size, flavor);
+        currentOrder.addItem(drink);
+
+        System.out.printf("Added: %s for $%.2f%n",
+                drink.getDescription(), drink.getPrice());
     }
 
 }
