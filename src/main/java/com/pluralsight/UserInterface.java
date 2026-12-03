@@ -49,10 +49,12 @@ public class UserInterface {
                 """;
 
         do {
+            System.out.print(currentOrder.getDescription());
+
             System.out.printf("%nCurrent total: $%.2f%n",
                     currentOrder.getTotal());
-            System.out.print(menuPrompt);
 
+            System.out.print(menuPrompt);
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
