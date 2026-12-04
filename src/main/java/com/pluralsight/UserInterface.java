@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.BreadType;
 import com.pluralsight.enums.DrinkFlavor;
 import com.pluralsight.enums.Size;
 
@@ -61,8 +62,7 @@ public class UserInterface {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" ->
-                        System.out.println("This option is not ready yet.");
+                case "1" -> addSandwich(scanner, currentOrder);
 
                 case "2" -> addDrink(scanner, currentOrder);
 
@@ -147,6 +147,7 @@ public class UserInterface {
         System.out.printf("Added: %s for $%.2f%n",
                 drink.getDescription(), drink.getPrice());
     }
+
     private void addChips(Scanner scanner, Order currentOrder) {
         String chipsMenu = """
             
@@ -184,6 +185,46 @@ public class UserInterface {
                 chip.getDescription(), chip.getPrice());
     }
 
+    private BreadType chooseBread(Scanner scanner) {
+        String breadMenu = """
+            
+            --- Choose Your Bread ---
+            1) White
+            2) Wheat
+            3) Rye
+            4) Wrap
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(breadMenu);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> {
+                    return BreadType.WHITE;
+                }
+                case "2" -> {
+                    return BreadType.WHEAT;
+                }
+                case "3" -> {
+                    return BreadType.RYE;
+                }
+                case "4" -> {
+                    return BreadType.WRAP;
+                }
+                default ->
+                        System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
+
+
+    private void addSandwich(Scanner scanner, Order currentOrder) {
+        BreadType bread = chooseBread(scanner);
+
+        System.out.println("Selected bread: " + bread);
+    }
     private void checkout(Order currentOrder) {
         if (currentOrder.isEmpty()) {
             System.out.println("Your order is empty. Please add an item.");
