@@ -90,19 +90,10 @@ The application was checked manually for:
 
 ![UML class diagram](images/uml-diagram.png)
 
-## Screenshots
 
-### Current Order
+## Project Board
 
-![Current order](images/order-menu.png)
-
-### Checkout
-
-![Checkout](images/checkout.png)
-
-### Saved Receipt
-
-![Saved receipt](images/receipt.png)
+[View project tasks](https://github.com/users/aidanau8/projects/1)
 
 ## Author
 
