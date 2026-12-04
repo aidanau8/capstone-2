@@ -1,0 +1,19 @@
+========================================
+               THE DELI
+========================================
+Date: 2026-12-04 03:30:43
+
+Sandwich: SMALL on WHITE
+Topping: LETTUCE
+Meat: Extra STEAK
+Cheese: Extra AMERICAN
+Toasted: Yes
+Item price: $8.05
+
+Chips: ORIGINAL
+Item price: $1.50
+
+----------------------------------------
+TOTAL: $9.55
+========================================
+Thank you for your order!

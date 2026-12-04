@@ -1,9 +1,11 @@
 package com.pluralsight;
 
-public class Chip implements OrderItem {
-    private String type;
+import com.pluralsight.enums.ChipType;
 
-    public Chip(String type) {
+public class Chip implements OrderItem {
+    private ChipType type;
+
+    public Chip(ChipType type) {
         this.type = type;
     }
 

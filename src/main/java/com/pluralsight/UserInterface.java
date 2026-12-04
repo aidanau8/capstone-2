@@ -7,6 +7,7 @@ import com.pluralsight.enums.MeatType;
 import com.pluralsight.enums.CheeseType;
 import com.pluralsight.enums.RegularTopping;
 import com.pluralsight.enums.SauceType;
+import com.pluralsight.enums.ChipType;
 import java.io.IOException;
 import java.nio.file.Path;
 
@@ -167,30 +168,32 @@ public class UserInterface {
             Enter your choice:
             """;
 
-        System.out.print(chipsMenu);
-        String choice = scanner.nextLine().trim();
-        String type;
+        while (true) {
+            System.out.print(chipsMenu);
+            String choice = scanner.nextLine().trim();
 
-        switch (choice) {
-            case "1" -> type = "Original";
-            case "2" -> type = "BBQ";
-            case "3" -> type = "Sour Cream & Onion";
-            case "0" -> {
-                return;
+            ChipType type;
+
+            switch (choice) {
+                case "1" -> type = ChipType.ORIGINAL;
+                case "2" -> type = ChipType.BBQ;
+                case "3" -> type = ChipType.SOUR_CREAM_ONION;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.out.println("Invalid choice. Try again.");
+                    continue;
+                }
             }
-            default -> {
-                System.out.println("Invalid choice. Chips were not added.");
-                return;
-            }
+
+            Chip chip = new Chip(type);
+            currentOrder.addItem(chip);
+
+            System.out.println("Chips added to your order.");
+            return;
         }
-
-        Chip chip = new Chip(type);
-        currentOrder.addItem(chip);
-
-        System.out.printf("Added: %s for $%.2f%n",
-                chip.getDescription(), chip.getPrice());
     }
-
     private BreadType chooseBread(Scanner scanner) {
         String breadMenu = """
             

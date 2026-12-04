@@ -20,9 +20,18 @@ public class ReceiptWriter {
         String fileName = now.format(formatter) + ".txt";
         Path receiptPath = directory.resolve(fileName);
 
-        String receiptText = "DELI RECEIPT\n\n"
-                + order.getDescription()
-                + String.format("%nTotal: $%.2f%n", order.getTotal());
+        String receiptText =
+                "========================================\n"
+                        + "               THE DELI\n"
+                        + "========================================\n"
+                        + "Date: " + now.format(
+                        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+                        + "\n\n"
+                        + order.getDescription()
+                        + "----------------------------------------\n"
+                        + String.format("TOTAL: $%.2f%n", order.getTotal())
+                        + "========================================\n"
+                        + "Thank you for your order!\n";
 
         Files.writeString(
                 receiptPath,
