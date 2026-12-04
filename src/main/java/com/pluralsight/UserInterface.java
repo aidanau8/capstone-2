@@ -251,6 +251,31 @@ public class UserInterface {
         }
     }
 
+    private boolean chooseExtraMeat(Scanner scanner) {
+        String portionMenu = """
+        
+        --- Would You Like an Extra Portion? ---
+        1) Yes
+        2) No
+        Enter your choice:
+        """;
+
+        while (true) {
+            System.out.print(portionMenu);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> {
+                    return true;
+                }
+                case "2" -> {
+                    return false;
+                }
+                default ->
+                        System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
     private void chooseMeats(Scanner scanner, Sandwich sandwich) {
         String meatMenu = """
             
@@ -290,7 +315,8 @@ public class UserInterface {
                 }
             }
 
-            sandwich.addMeat(new Meat(type, false));
+            boolean extra = chooseExtraMeat(scanner);
+            sandwich.addMeat(new Meat(type, extra));
 
             System.out.println("\nCurrent sandwich:");
             System.out.println(sandwich.getDescription());
