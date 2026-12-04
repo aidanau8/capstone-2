@@ -5,6 +5,7 @@ import com.pluralsight.enums.DrinkFlavor;
 import com.pluralsight.enums.Size;
 import com.pluralsight.enums.MeatType;
 import com.pluralsight.enums.CheeseType;
+import com.pluralsight.enums.RegularTopping;
 
 import java.util.Scanner;
 
@@ -392,6 +393,57 @@ public class UserInterface {
             System.out.println(sandwich.getDescription());
         }
     }
+
+    private void chooseRegularToppings(Scanner scanner, Sandwich sandwich) {
+        String toppingMenu = """
+            
+            --- Choose Your Toppings ---
+            All regular toppings are included.
+            
+            1) Lettuce
+            2) Peppers
+            3) Onions
+            4) Tomatoes
+            5) Jalapenos
+            6) Cucumbers
+            7) Pickles
+            8) Guacamole
+            9) Mushrooms
+            0) Done / No toppings
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(toppingMenu);
+            String choice = scanner.nextLine().trim();
+
+            RegularTopping topping;
+
+            switch (choice) {
+                case "1" -> topping = RegularTopping.LETTUCE;
+                case "2" -> topping = RegularTopping.PEPPERS;
+                case "3" -> topping = RegularTopping.ONIONS;
+                case "4" -> topping = RegularTopping.TOMATOES;
+                case "5" -> topping = RegularTopping.JALAPENOS;
+                case "6" -> topping = RegularTopping.CUCUMBERS;
+                case "7" -> topping = RegularTopping.PICKLES;
+                case "8" -> topping = RegularTopping.GUACAMOLE;
+                case "9" -> topping = RegularTopping.MUSHROOMS;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.out.println("Invalid choice. Try again.");
+                    continue;
+                }
+            }
+
+            sandwich.addRegularTopping(topping);
+
+            System.out.println("\nCurrent sandwich:");
+            System.out.println(sandwich.getDescription());
+        }
+    }
     private void addSandwich(Scanner scanner, Order currentOrder) {
         BreadType bread = chooseBread(scanner);
         Size size = chooseSize(scanner);
@@ -400,6 +452,7 @@ public class UserInterface {
 
         chooseMeats(scanner, sandwich);
         chooseCheeses(scanner, sandwich);
+        chooseRegularToppings(scanner, sandwich);
 
         currentOrder.addItem(sandwich);
 
