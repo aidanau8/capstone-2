@@ -3,6 +3,7 @@ package com.pluralsight;
 import com.pluralsight.enums.BreadType;
 import com.pluralsight.enums.DrinkFlavor;
 import com.pluralsight.enums.Size;
+import com.pluralsight.enums.MeatType;
 
 import java.util.Scanner;
 
@@ -250,16 +251,66 @@ public class UserInterface {
         }
     }
 
+    private void chooseMeats(Scanner scanner, Sandwich sandwich) {
+        String meatMenu = """
+            
+            --- Choose Your Meat ---
+            Each meat: Small $1.00 / Medium $2.00 / Large $3.00
+            Choose each type only once.
+            
+            1) Steak
+            2) Ham
+            3) Salami
+            4) Roast Beef
+            5) Chicken
+            6) Bacon
+            0) Done / No meat
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(meatMenu);
+            String choice = scanner.nextLine().trim();
+
+            MeatType type;
+
+            switch (choice) {
+                case "1" -> type = MeatType.STEAK;
+                case "2" -> type = MeatType.HAM;
+                case "3" -> type = MeatType.SALAMI;
+                case "4" -> type = MeatType.ROAST_BEEF;
+                case "5" -> type = MeatType.CHICKEN;
+                case "6" -> type = MeatType.BACON;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.out.println("Invalid choice. Try again.");
+                    continue;
+                }
+            }
+
+            sandwich.addMeat(new Meat(type, false));
+
+            System.out.println("\nCurrent sandwich:");
+            System.out.println(sandwich.getDescription());
+        }
+    }
+
     private void addSandwich(Scanner scanner, Order currentOrder) {
         BreadType bread = chooseBread(scanner);
         Size size = chooseSize(scanner);
 
         Sandwich sandwich = new Sandwich(size, bread);
+
+        chooseMeats(scanner, sandwich);
+
         currentOrder.addItem(sandwich);
 
         System.out.printf("Added: %s for $%.2f%n",
                 sandwich.getDescription(), sandwich.getPrice());
     }
+
     private void checkout(Order currentOrder) {
         if (currentOrder.isEmpty()) {
             System.out.println("Your order is empty. Please add an item.");
