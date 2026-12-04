@@ -536,8 +536,7 @@ public class UserInterface {
 
         currentOrder.addItem(sandwich);
 
-        System.out.printf("Added: %s for $%.2f%n",
-                sandwich.getDescription(), sandwich.getPrice());
+        System.out.println("\nSandwich added to your order.");
     }
 
     private boolean checkout(Scanner scanner, Order currentOrder) {

@@ -28,7 +28,7 @@ public class Order {
 
       for (OrderItem item : items) {
          sb.append(item.getDescription());
-         sb.append(String.format(" — $%.2f%n", item.getPrice()));
+         sb.append(String.format("%nItem price: $%.2f%n%n", item.getPrice()));
       }
 
       return sb.toString();
