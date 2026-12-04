@@ -24,9 +24,15 @@ public class Sandwich implements OrderItem {
             this.regularToppings.add(topping);
         }
     }
-
+    // Allow each meat type only once per sandwich
     public void addMeat(Meat meat) {
-        this.meats.add(meat);
+        for (Meat existingMeat : meats) {
+            if (existingMeat.getType() == meat.getType()) {
+                return;
+            }
+        }
+
+        meats.add(meat);
     }
 
     public void addCheese(Cheese cheese) {
