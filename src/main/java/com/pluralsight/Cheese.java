@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.CheeseType;
+import com.pluralsight.enums.Size;
+
 public class Cheese {
     private CheeseType type;
     private boolean extra;

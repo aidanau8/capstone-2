@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.DrinkFlavor;
+import com.pluralsight.enums.Size;
+
 import java.util.Scanner;
 
 public class UserInterface {
@@ -58,18 +61,22 @@ public class UserInterface {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
+                case "1" ->
+                        System.out.println("This option is not ready yet.");
+
                 case "2" -> addDrink(scanner, currentOrder);
+
                 case "3" -> addChips(scanner, currentOrder);
 
-                case "1", "4" ->
-                        System.out.println("This option is not ready yet.");
+                case "4" -> checkout(currentOrder);
 
                 case "0" -> {
                     done = true;
                     System.out.println("Returning to Home Menu.");
                 }
 
-                default -> System.out.println("Invalid choice. Try again.");
+                default ->
+                        System.out.println("Invalid choice. Try again.");
             }
         } while (!done);
     }
@@ -175,6 +182,17 @@ public class UserInterface {
 
         System.out.printf("Added: %s for $%.2f%n",
                 chip.getDescription(), chip.getPrice());
+    }
+
+    private void checkout(Order currentOrder) {
+        if (currentOrder.isEmpty()) {
+            System.out.println("Your order is empty. Please add an item.");
+            return;
+        }
+
+        System.out.println("\n--- Checkout ---");
+        System.out.print(currentOrder.getDescription());
+        System.out.printf("%nTotal: $%.2f%n", currentOrder.getTotal());
     }
 
 }

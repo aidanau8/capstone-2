@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.MeatType;
+import com.pluralsight.enums.Size;
+
 public class Meat {
     private MeatType type;
     private boolean extra;

@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.DrinkFlavor;
+import com.pluralsight.enums.Size;
+
 public class Drink implements OrderItem {
     private Size size;
     private DrinkFlavor flavor;

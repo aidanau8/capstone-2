@@ -1,5 +1,9 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.BreadType;
+import com.pluralsight.enums.RegularTopping;
+import com.pluralsight.enums.Size;
+
 import java.util.ArrayList;
 
 public class Sandwich implements OrderItem {
