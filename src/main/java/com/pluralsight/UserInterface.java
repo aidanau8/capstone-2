@@ -6,6 +6,7 @@ import com.pluralsight.enums.Size;
 import com.pluralsight.enums.MeatType;
 import com.pluralsight.enums.CheeseType;
 import com.pluralsight.enums.RegularTopping;
+import com.pluralsight.enums.SauceType;
 
 import java.util.Scanner;
 
@@ -444,6 +445,78 @@ public class UserInterface {
             System.out.println(sandwich.getDescription());
         }
     }
+
+    private void chooseSauces(Scanner scanner, Sandwich sandwich) {
+        String sauceMenu = """
+            
+            --- Choose Your Sauces ---
+            All sauces are included.
+            
+            1) Mayo
+            2) Mustard
+            3) Ketchup
+            4) Italian
+            5) Thousand Island
+            6) Vinaigrette
+            0) Done / No sauce
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(sauceMenu);
+            String choice = scanner.nextLine().trim();
+
+            SauceType sauce;
+
+            switch (choice) {
+                case "1" -> sauce = SauceType.MAYO;
+                case "2" -> sauce = SauceType.MUSTARD;
+                case "3" -> sauce = SauceType.KETCHUP;
+                case "4" -> sauce = SauceType.ITALIAN;
+                case "5" -> sauce = SauceType.THOUSAND_ISLAND;
+                case "6" -> sauce = SauceType.VINAIGRETTE;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.out.println("Invalid choice. Try again.");
+                    continue;
+                }
+            }
+
+            sandwich.addSauce(sauce);
+
+            System.out.println("\nCurrent sandwich:");
+            System.out.println(sandwich.getDescription());
+        }
+    }
+
+    private boolean chooseToasted(Scanner scanner) {
+        String toastedMenu = """
+            
+            --- Would You Like Your Sandwich Toasted? ---
+            1) Yes
+            2) No
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(toastedMenu);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> {
+                    return true;
+                }
+                case "2" -> {
+                    return false;
+                }
+                default ->
+                        System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
+
     private void addSandwich(Scanner scanner, Order currentOrder) {
         BreadType bread = chooseBread(scanner);
         Size size = chooseSize(scanner);
@@ -453,6 +526,11 @@ public class UserInterface {
         chooseMeats(scanner, sandwich);
         chooseCheeses(scanner, sandwich);
         chooseRegularToppings(scanner, sandwich);
+        chooseSauces(scanner, sandwich);
+
+        boolean toasted = chooseToasted(scanner);
+        sandwich.setToasted(toasted);
+
 
         currentOrder.addItem(sandwich);
 

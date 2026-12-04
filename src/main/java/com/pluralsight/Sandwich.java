@@ -3,6 +3,7 @@ package com.pluralsight;
 import com.pluralsight.enums.BreadType;
 import com.pluralsight.enums.RegularTopping;
 import com.pluralsight.enums.Size;
+import com.pluralsight.enums.SauceType;
 
 import java.util.ArrayList;
 
@@ -12,6 +13,7 @@ public class Sandwich implements OrderItem {
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
     private ArrayList<Meat> meats = new ArrayList<>();
     private ArrayList<Cheese> cheeses = new ArrayList<>();
+    private ArrayList<SauceType> sauces = new ArrayList<>();
     private boolean toasted;
 
     public Sandwich(Size size, BreadType bread) {
@@ -43,6 +45,16 @@ public class Sandwich implements OrderItem {
         }
 
         this.cheeses.add(cheese);
+    }
+
+    public void addSauce(SauceType sauce) {
+        if (!sauces.contains(sauce)) {
+            sauces.add(sauce);
+        }
+    }
+
+    public void setToasted(boolean toasted) {
+        this.toasted = toasted;
     }
 
     @Override
@@ -94,6 +106,12 @@ public class Sandwich implements OrderItem {
             }
             sb.append(cheese.getType());
         }
+
+        for (SauceType sauce : sauces) {
+            sb.append("\nSauce: ").append(sauce);
+        }
+
+        sb.append("\nToasted: ").append(toasted ? "Yes" : "No");
 
         return sb.toString();
     }
