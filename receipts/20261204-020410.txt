@@ -1,0 +1,11 @@
+DELI RECEIPT
+
+Sandwich: SMALL on WHITE
+Topping: LETTUCE
+Topping: ONIONS
+Topping: JALAPENOS
+Meat: Extra STEAK
+Cheese: AMERICAN
+Toasted: Yes — $7.75
+
+Total: $7.75

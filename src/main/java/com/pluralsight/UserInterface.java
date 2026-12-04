@@ -7,6 +7,8 @@ import com.pluralsight.enums.MeatType;
 import com.pluralsight.enums.CheeseType;
 import com.pluralsight.enums.RegularTopping;
 import com.pluralsight.enums.SauceType;
+import java.io.IOException;
+import java.nio.file.Path;
 
 import java.util.Scanner;
 
@@ -72,7 +74,7 @@ public class UserInterface {
 
                 case "3" -> addChips(scanner, currentOrder);
 
-                case "4" -> checkout(currentOrder);
+                case "4" -> done = checkout(scanner, currentOrder);
 
                 case "0" -> {
                     done = true;
@@ -538,15 +540,53 @@ public class UserInterface {
                 sandwich.getDescription(), sandwich.getPrice());
     }
 
-    private void checkout(Order currentOrder) {
+    private boolean checkout(Scanner scanner, Order currentOrder) {
         if (currentOrder.isEmpty()) {
             System.out.println("Your order is empty. Please add an item.");
-            return;
+            return false;
         }
 
         System.out.println("\n--- Checkout ---");
         System.out.print(currentOrder.getDescription());
         System.out.printf("%nTotal: $%.2f%n", currentOrder.getTotal());
+
+        String checkoutMenu = """
+            
+            1) Confirm Order
+            0) Cancel Order
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(checkoutMenu);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> {
+                    try {
+                        ReceiptWriter receiptWriter = new ReceiptWriter();
+                        Path receiptPath =
+                                receiptWriter.saveReceipt(currentOrder);
+
+                        System.out.println("Order confirmed!");
+                        System.out.println("Receipt saved: " + receiptPath);
+                        return true;
+                    } catch (IOException e) {
+                        System.out.println(
+                                "Could not save receipt: " + e.getMessage()
+                        );
+                        System.out.println("Your order is still active.");
+                        return false;
+                    }
+                }
+                case "0" -> {
+                    System.out.println("Order cancelled. Returning to Home Menu.");
+                    return true;
+                }
+                default ->
+                        System.out.println("Invalid choice. Try again.");
+            }
+        }
     }
 
 }
