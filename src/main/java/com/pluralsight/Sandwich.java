@@ -36,6 +36,12 @@ public class Sandwich implements OrderItem {
     }
 
     public void addCheese(Cheese cheese) {
+        for (Cheese existingCheese : cheeses) {
+            if (existingCheese.getType() == cheese.getType()) {
+                return;
+            }
+        }
+
         this.cheeses.add(cheese);
     }
 

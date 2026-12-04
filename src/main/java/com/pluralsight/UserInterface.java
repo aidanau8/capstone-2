@@ -4,6 +4,7 @@ import com.pluralsight.enums.BreadType;
 import com.pluralsight.enums.DrinkFlavor;
 import com.pluralsight.enums.Size;
 import com.pluralsight.enums.MeatType;
+import com.pluralsight.enums.CheeseType;
 
 import java.util.Scanner;
 
@@ -323,6 +324,47 @@ public class UserInterface {
         }
     }
 
+    private void chooseCheeses(Scanner scanner, Sandwich sandwich) {
+        String cheeseMenu = """
+            
+            --- Choose Your Cheese ---
+            Each cheese: Small $0.75 / Medium $1.50 / Large $2.25
+            Choose each type only once.
+            
+            1) American
+            2) Provolone
+            3) Cheddar
+            4) Swiss
+            0) Done / No cheese
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(cheeseMenu);
+            String choice = scanner.nextLine().trim();
+
+            CheeseType type;
+
+            switch (choice) {
+                case "1" -> type = CheeseType.AMERICAN;
+                case "2" -> type = CheeseType.PROVOLONE;
+                case "3" -> type = CheeseType.CHEDDAR;
+                case "4" -> type = CheeseType.SWISS;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.out.println("Invalid choice. Try again.");
+                    continue;
+                }
+            }
+
+            sandwich.addCheese(new Cheese(type, false));
+
+            System.out.println("\nCurrent sandwich:");
+            System.out.println(sandwich.getDescription());
+        }
+    }
     private void addSandwich(Scanner scanner, Order currentOrder) {
         BreadType bread = chooseBread(scanner);
         Size size = chooseSize(scanner);
@@ -330,6 +372,7 @@ public class UserInterface {
         Sandwich sandwich = new Sandwich(size, bread);
 
         chooseMeats(scanner, sandwich);
+        chooseCheeses(scanner, sandwich);
 
         currentOrder.addItem(sandwich);
 
