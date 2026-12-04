@@ -219,11 +219,46 @@ public class UserInterface {
         }
     }
 
+    private Size chooseSize(Scanner scanner) {
+        String sizeMenu = """
+            
+            --- Choose Your Sandwich Size ---
+            1) Small  (4")  — $5.50
+            2) Medium (8")  — $7.00
+            3) Large  (12") — $8.50
+            Prices before meat and cheese.
+            Enter your choice:
+            """;
+
+        while (true) {
+            System.out.print(sizeMenu);
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> {
+                    return Size.SMALL;
+                }
+                case "2" -> {
+                    return Size.MEDIUM;
+                }
+                case "3" -> {
+                    return Size.LARGE;
+                }
+                default ->
+                        System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
 
     private void addSandwich(Scanner scanner, Order currentOrder) {
         BreadType bread = chooseBread(scanner);
+        Size size = chooseSize(scanner);
 
-        System.out.println("Selected bread: " + bread);
+        Sandwich sandwich = new Sandwich(size, bread);
+        currentOrder.addItem(sandwich);
+
+        System.out.printf("Added: %s for $%.2f%n",
+                sandwich.getDescription(), sandwich.getPrice());
     }
     private void checkout(Order currentOrder) {
         if (currentOrder.isEmpty()) {
